@@ -28,6 +28,6 @@ A production-ready real-time chat application built with Node.js, TypeScript, Po
 1. Clone the repository:
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/riyadhalmtiri43ty56uu/chat-bot
 cd learn_node_js
 ```
