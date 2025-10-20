@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      .login-btn {
+        background: #4285f4;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .user-info {
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 4px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to Chat App</h1>
+    <div id="content"></div>
+
+    <script>
+      // التحقق من حالة تسجيل الدخول
+      fetch("/auth/me", { credentials: "include" })
+        .then((res) => {
+          if (res.ok) {
+            return res.json();
+          }
+          throw new Error("Not logged in");
+        })
+        .then((user) => {
+          document.getElementById("content").innerHTML = `
+                    <div class="user-info">
+                        <h3>Logged in as: ${user.name || user.email}</h3>
+                        <p>Email: ${user.email}</p>
+                        <a href="/chat.html">Go to Chat</a>
+                    </div>
+                `;
+        })
+        .catch(() => {
+          document.getElementById("content").innerHTML = `
+                    <p>Please login to access the chat</p>
+                    <button class="login-btn" onclick="window.location.href='/auth/google'">
+                        Login with Google
+                    </button>
+                `;
+        });
+    </script>
+  </body>
+</html>

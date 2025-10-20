@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Test Socket Connection</title>
+  </head>
+  <body>
+    <h2>Socket.IO Test</h2>
+    <div id="status">Testing...</div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      fetch("/auth/me", { credentials: "include" })
+        .then((res) => res.json())
+        .then((user) => {
+          console.log("User:", user);
+
+          const socket = io({
+            withCredentials: true,
+          });
+
+          socket.on("connect", () => {
+            document.getElementById("status").innerHTML = "✅ Connected!";
+          });
+
+          socket.on("welcome", (data) => {
+            console.log("Welcome:", data);
+          });
+
+          socket.on("connect_error", (err) => {
+            document.getElementById("status").innerHTML =
+              "❌ Error: " + err.message;
+          });
+        })
+        .catch((err) => {
+          document.getElementById("status").innerHTML = "❌ Not logged in";
+        });
+    </script>
+  </body>
+</html>
