@@ -256,3 +256,5 @@ Test failures: Reset test DB with npx prisma migrate reset and ensure .env exist
 For issues or questions, open an issue on the GitHub repository.
 
 Built with ❤️ using Node.js, TypeScript, and PostgreSQL.
+
+```

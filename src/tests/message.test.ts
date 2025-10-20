@@ -12,7 +12,6 @@ import {
 } from "@jest/globals";
 
 describe("Message API Tests", () => {
-  // المستخدم الافتراضي الذي يستخدمه requireAuth في بيئة الاختبار
   const defaultTestUser = {
     id: "test-user-id", // نفس المعرف المستخدم في requireAuth
     name: "Test User",
@@ -95,7 +94,7 @@ describe("Message API Tests", () => {
         data: { content: "My Message", user_id: testUserData.id },
       });
 
-      // إنشاء مستخدم آخر ورسالة له للتأكد من التصفية
+      // إنشاء مستخدم آخر ورسالة له
       const otherUser = await prisma.user.create({
         data: {
           id: "other-msg-test-user",

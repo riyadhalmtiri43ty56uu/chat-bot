@@ -1,4 +1,3 @@
-// src/tests/branches.test.ts
 import request from "supertest";
 import app from "../../server";
 import {
@@ -19,7 +18,7 @@ describe("Branch Coverage Tests", () => {
   let otherUser: any;
   let defaultUser: any;
 
-  // 📌 إعداد قاعدة البيانات قبل كل الاختبارات
+  // إعداد قاعدة البيانات قبل كل الاختبارات
   beforeAll(async () => {
     // تنظيف كامل أولاً
     await prisma.message.deleteMany({});
@@ -58,7 +57,7 @@ describe("Branch Coverage Tests", () => {
     });
   });
 
-  // 🔁 تنظيف الرسائل قبل كل اختبار
+  // تنظيف الرسائل قبل كل اختبار
   beforeEach(async () => {
     await prisma.message.deleteMany({});
     jest.clearAllMocks();
@@ -69,7 +68,7 @@ describe("Branch Coverage Tests", () => {
     await prisma.message.deleteMany({});
   });
 
-  // 🧹 تنظيف كل شيء بعد الانتهاء
+  // تنظيف كل شيء بعد الانتهاء
   afterAll(async () => {
     await prisma.message.deleteMany({});
     await prisma.user.deleteMany({});

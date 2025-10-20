@@ -20,7 +20,7 @@
           });
 
           socket.on("connect", () => {
-            document.getElementById("status").innerHTML = "✅ Connected!";
+            document.getElementById("status").innerHTML = "Connected!";
           });
 
           socket.on("welcome", (data) => {
@@ -29,11 +29,11 @@
 
           socket.on("connect_error", (err) => {
             document.getElementById("status").innerHTML =
-              "❌ Error: " + err.message;
+              "Error: " + err.message;
           });
         })
         .catch((err) => {
-          document.getElementById("status").innerHTML = "❌ Not logged in";
+          document.getElementById("status").innerHTML = "Not logged in";
         });
     </script>
   </body>

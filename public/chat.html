@@ -94,7 +94,7 @@
 
       // جلب بيانات المستخدم الحالي أولاً
       fetch("/auth/me", {
-        credentials: "include", // ضروري لإرسال الكوكي مع الطلب
+        credentials: "include", // لإرسال الكوكي مع الطلب
       })
         .then((res) => {
           if (!res.ok) {
