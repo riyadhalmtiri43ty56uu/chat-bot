@@ -1,35 +1,44 @@
-Real-Time Chat API with Google OAuth
+# Real-Time Chat API with Google OAuth
+
 A production-ready real-time chat application built with Node.js, TypeScript, PostgreSQL, Socket.IO, and Google OAuth authentication.
 
-📋 Features
-✅ Google OAuth 2.0 authentication
-✅ Real-time messaging using Socket.IO WebSockets
-✅ PostgreSQL database with Prisma ORM
-✅ RESTful API endpoints
-✅ Message pagination (10 messages per page)
-✅ User-specific message filtering
-✅ Soft delete for messages
-✅ Security policies (users can only delete their own messages)
-✅ 92%+ test coverage with Jest
-✅ TypeScript for type safety
-✅ Session-based authentication
-✅ Input validation and sanitization
-🚀 Quick Start
-Prerequisites
-Node.js v18+
-PostgreSQL 14+
-npm or yarn
-Google Cloud Console account (for OAuth credentials)
-Installation
-Clone the repository:
-Bash
+## 📋 Features
 
+- ✅ **Google OAuth 2.0** authentication
+- ✅ **Real-time messaging** using Socket.IO WebSockets
+- ✅ **PostgreSQL database** with Prisma ORM
+- ✅ **RESTful API** endpoints
+- ✅ **Message pagination** (10 messages per page)
+- ✅ **User-specific message filtering**
+- ✅ **Soft delete** for messages
+- ✅ **Security policies** (users can only delete their own messages)
+- ✅ **92%+ test coverage** with Jest
+- ✅ **TypeScript** for type safety
+- ✅ **Session-based authentication**
+- ✅ **Input validation and sanitization**
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js v18+ 
+- PostgreSQL 14+
+- npm or yarn
+- Google Cloud Console account (for OAuth credentials)
+
+### Installation
+
+1. **Clone the repository:**
+
+```bash
 git clone https://github.com/riyadhalmtiri43ty56uu/chat-bot.git
 cd chat-bot
+
 Install dependencies:
 Bash
 
 npm install
+
 Set up environment variables:
 Create a .env file in the root directory:
 
@@ -42,7 +51,7 @@ Add the following configuration to .env:
 env
 
 # Database
-DATABASE_URL="postgresql://username:password@localhost:5432/chatdb"
+DATABASE_URL="postgresql://username:password@localhost:5432/chat_test"
 
 # Server
 PORT=5001
@@ -54,11 +63,12 @@ GOOGLE_CLIENT_SECRET=your_google_client_secret_here
 
 # Session (Generate a random string)
 SESSION_SECRET=your_secure_random_session_secret_here
+
 Set up the database:
 Bash
 
 # Create database (if not exists)
-createdb chatdb
+createdb chat_test
 
 # Run migrations
 npx prisma migrate dev
@@ -135,6 +145,7 @@ Method	Endpoint	Description	Query Params
 GET	/messages	Get paginated messages	page (default: 1), userId (optional)
 POST	/messages	Create new message	Body: { content: string }
 DELETE	/messages/:id	Soft delete message	-
+
 WebSocket Events
 Server → Client:
 
@@ -224,6 +235,7 @@ Policies: Users can only delete their own messages
 CORS: Configured for production use
 Helmet: Security headers middleware
 Environment Variables: Sensitive data in .env file
+
 📈 Test Coverage
 text
 
