@@ -1,308 +1,138 @@
-# Real-Time Chat API with Google OAuth
+مشروع محادثة لحظية مع Google OAuth
 
-A production-ready real-time chat application built with Node.js, TypeScript, PostgreSQL, Socket.IO, and Google OAuth authentication.
+التقنيات: Node.js + TypeScript + PostgreSQL + Socket.IO + Google OAuth
 
-## 📋 Features
+الميزات الأساسية:
 
-- ✅ **Google OAuth 2.0** authentication
-- ✅ **Real-time messaging** using Socket.IO WebSockets
-- ✅ **PostgreSQL database** with Prisma ORM
-- ✅ **RESTful API** endpoints
-- ✅ **Message pagination** (10 messages per page)
-- ✅ **User-specific message filtering**
-- ✅ **Soft delete** for messages
-- ✅ **Security policies** (users can only delete their own messages)
-- ✅ **92%+ test coverage** with Jest
-- ✅ **TypeScript** for type safety
-- ✅ **Session-based authentication**
-- ✅ **Input validation and sanitization**
+تسجيل الدخول عبر Google OAuth 2.0
 
-## 🚀 Quick Start
+رسائل لحظية لجميع المستخدمين المتصلين
 
-### Prerequisites
+قاعدة بيانات PostgreSQL مع Prisma
 
-- Node.js v18+ 
-- PostgreSQL 14+
-- npm or yarn
-- Google Cloud Console account (for OAuth credentials)
+ترقيم الرسائل (10 رسائل/صفحة)
 
-### Installation
+حذف رسائل المستخدم فقط (Soft Delete)
 
-1. **Clone the repository:**
+تغطية اختبارات ≥ 92% باستخدام Jest
 
-```bash
+🔹 خطوات التشغيل
+
+استنساخ المشروع:
+
 git clone https://github.com/riyadhalmtiri43ty56uu/chat-bot.git
 cd chat-bot
 
-Install dependencies:
-Bash
+
+تثبيت الحزم:
 
 npm install
 
-Set up environment variables:
-Create a .env file in the root directory:
 
-Bash
+إعداد متغيرات البيئة (.env):
 
-# Create .env file
-touch .env
-Add the following configuration to .env:
-
-env
-
-# Database
 DATABASE_URL="postgresql://username:password@localhost:5432/chat_test"
-
-# Server
 PORT=5001
 NODE_ENV=development
-
-# Google OAuth (Get these from Google Cloud Console)
 GOOGLE_CLIENT_ID=your_google_client_id_here
 GOOGLE_CLIENT_SECRET=your_google_client_secret_here
-
-# Session (Generate a random string)
 SESSION_SECRET=your_secure_random_session_secret_here
 
-Set up the database:
-Bash
 
-# Create database (if not exists)
+إعداد قاعدة البيانات:
+
 createdb chat_test
-
-# Run migrations
 npx prisma migrate dev
-
-# Generate Prisma client
 npx prisma generate
-Start the development server:
-Bash
+
+
+تشغيل السيرفر:
 
 npm run dev
-The server will start at http://localhost:5001
+# يعمل على http://localhost:5001
 
-🔧 Google OAuth Setup
-Go to Google Cloud Console
-Create a new project or select existing one
-Enable Google+ API
-Go to "Credentials" → "Create Credentials" → "OAuth 2.0 Client IDs"
-Configure OAuth consent screen
-Add authorized redirect URIs:
-http://localhost:5001/auth/google/callback (for development)
-https://yourdomain.com/auth/google/callback (for production)
-Copy Client ID and Client Secret to your .env file
-🧪 Testing the Application
-Running Tests
-Bash
+🔹 اختبار التطبيق
 
-# Run all tests with coverage
-npm test
+تسجيل الدخول عبر Google → توجيه إلى /chat.html
 
-# Run tests in watch mode
-npm run test:watch
-Manual Testing
-Open the application:
+إرسال واستقبال الرسائل لحظيًا
 
-Navigate to http://localhost:5001/
-Login with Google:
+حذف رسائلك فقط
 
-Click "Login with Google" button
-Authorize the application
-Test the chat:
-
-After login, you'll be redirected to /chat.html
-Send messages using the input form
-Messages appear in real-time for all connected users
-Delete your own messages
-Test API endpoints using curl:
-
-Bash
-
-# Get current user (after login)
+اختبارات API باستخدام curl:
+# جلب المستخدم الحالي
 curl http://localhost:5001/auth/me --cookie "connect.sid=YOUR_SESSION_COOKIE"
 
-# Get messages (paginated)
+# جلب الرسائل (صفحة 1)
 curl http://localhost:5001/messages?page=1 --cookie "connect.sid=YOUR_SESSION_COOKIE"
 
-# Send a message
+# إرسال رسالة
 curl -X POST http://localhost:5001/messages \
   -H "Content-Type: application/json" \
   -d '{"content":"Hello World"}' \
   --cookie "connect.sid=YOUR_SESSION_COOKIE"
 
-# Delete a message
+# حذف رسالة
 curl -X DELETE http://localhost:5001/messages/{messageId} \
   --cookie "connect.sid=YOUR_SESSION_COOKIE"
-📚 API Documentation
-Authentication Endpoints
-Method	Endpoint	Description
-GET	/auth/google	Initiate Google OAuth login
-GET	/auth/google/callback	Google OAuth callback
-GET	/auth/me	Get current authenticated user
-POST	/auth/logout	Logout current user
-Message Endpoints
-Method	Endpoint	Description	Query Params
-GET	/messages	Get paginated messages	page (default: 1), userId (optional)
-POST	/messages	Create new message	Body: { content: string }
-DELETE	/messages/:id	Soft delete message	-
 
-WebSocket Events
-Server → Client:
+🔹 أهم المسارات (Endpoints)
 
-newMessage - Broadcast when new message is created
-messageDeleted - Broadcast when message is deleted
-welcome - Sent when user connects
-🏗️ Project Structure
-text
+المصادقة:
 
-├── src/
-│   ├── config/           # Configuration files
-│   │   └── passport.ts   # Passport Google OAuth strategy
-│   ├── controllers/      # Request handlers
-│   │   ├── auth.controller.ts
-│   │   └── message.controller.ts
-│   ├── middlewares/      # Custom middleware
-│   │   ├── auth.middleware.ts
-│   │   └── messagePolicy.ts
-│   ├── routes/           # API routes
-│   │   ├── auth.routes.ts
-│   │   ├── message.routes.ts
-│   │   └── user.routes.ts
-│   ├── services/         # Business logic
-│   │   ├── message.service.ts
-│   │   └── user.service.ts
-│   ├── utils/            # Utility functions
-│   │   ├── prismaClient.ts
-│   │   └── socket.ts
-│   └── tests/            # Test files
-├── prisma/
-│   ├── schema.prisma     # Database schema
-│   └── migrations/       # Database migrations
-├── public/               # Static files
-│   ├── index.html        # Login page
-│   └── chat.html         # Chat interface
-├── server.ts             # Application entry point
-├── package.json
-├── tsconfig.json
-├── jest.config.js
-└── README.md
-📊 Database Schema
-prisma
+GET /auth/google → بدء تسجيل الدخول
 
-model User {
-  id        String    @id @default(uuid())
-  googleId  String    @unique
-  name      String
-  email     String    @unique
-  phone     String?
-  picture   String?
-  created_at DateTime @default(now())
-  messages  Message[]
-}
+GET /auth/google/callback → استدعاء Google OAuth
 
-model Message {
-  id         String    @id @default(uuid())
-  content    String
-  user_id    String
-  created_at DateTime  @default(now())
-  deleted_at DateTime?
-  user       User      @relation(fields: [user_id], references: [id])
-}
-🛠️ Available Scripts
-Bash
+GET /auth/me → جلب المستخدم الحالي
 
-# Development
-npm run dev          # Start development server with nodemon
+POST /auth/logout → تسجيل الخروج
 
-# Production
-npm run build        # Build TypeScript to JavaScript
-npm start            # Start production server
+الرسائل:
 
-# Database
-npx prisma migrate dev    # Run database migrations
-npx prisma generate       # Generate Prisma client
-npx prisma studio        # Open Prisma Studio GUI
+GET /messages → جلب الرسائل مع ترقيم
 
-# Testing
-npm test             # Run tests with coverage
-npm run test:watch   # Run tests in watch mode
-🔒 Security Features
-Authentication: Google OAuth 2.0 with Passport.js
-Session Management: Express-session with secure cookies
-Input Validation: Content validation and sanitization
-Authorization: Middleware protection for all chat endpoints
-Policies: Users can only delete their own messages
-CORS: Configured for production use
-Helmet: Security headers middleware
-Environment Variables: Sensitive data in .env file
+POST /messages → إنشاء رسالة جديدة
 
-📈 Test Coverage
-text
+DELETE /messages/:id → حذف رسالة (Soft Delete)
 
-------------------------|---------|----------|---------|---------|
-File                    | % Stmts | % Branch | % Funcs | % Lines |
-------------------------|---------|----------|---------|---------|
-All files               |   92.76 |    77.77 |   95.83 |   91.66 |
-controllers             |   95.23 |    76.19 |     100 |   94.11 |
-middlewares             |     100 |      100 |     100 |     100 |
-services                |   81.39 |    72.72 |     100 |   77.14 |
-routes                  |      96 |        0 |      50 |      96 |
-utils                   |     100 |      100 |     100 |     100 |
-------------------------|---------|----------|---------|---------|
-🚀 Deployment
-Environment Variables Required for Production
-env
+WebSocket Events:
 
-DATABASE_URL=postgresql://user:pass@host:5432/dbname
-GOOGLE_CLIENT_ID=your_production_client_id
-GOOGLE_CLIENT_SECRET=your_production_client_secret
-SESSION_SECRET=generate_strong_random_string
-NODE_ENV=production
-PORT=5001
-Deployment Steps
-Set up PostgreSQL database
-Configure environment variables
-Run database migrations: npx prisma migrate deploy
-Build the application: npm run build
-Start the server: npm start
-⚠️ Important Notes
-Never commit .env file to version control
-Change SESSION_SECRET in production (use strong random string)
-Use HTTPS in production for secure cookies
-Configure proper CORS origins for production
-Update Google OAuth redirect URI for production domain
-Enable secure: true for cookies in production
-🤝 Contributing
-Fork the repository
-Create your feature branch (git checkout -b feature/AmazingFeature)
-Commit your changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
-📝 License
-This project is licensed under the MIT License.
+newMessage → عند إنشاء رسالة جديدة
 
-🐛 Troubleshooting
-Common Issues
-Database connection error:
+messageDeleted → عند حذف رسالة
 
-Ensure PostgreSQL is running
-Check DATABASE_URL in .env
-Create database: createdb chatdb
-Google OAuth error:
+welcome → عند اتصال مستخدم جديد
 
-Verify Client ID and Secret
-Check redirect URI matches exactly
-Ensure Google+ API is enabled
-Socket connection issues:
+🔹 هيكل المشروع
+src/
+├── config/        # إعدادات OAuth
+├── controllers/   # التحكم بالطلبات
+├── middlewares/   # Middleware للأمان
+├── routes/        # مسارات API
+├── services/      # منطق الأعمال
+├── utils/         # دوال مساعدة
+└── tests/         # اختبارات
+prisma/             # قاعدة البيانات والهجرات
+public/             # صفحات HTML
+server.ts           # نقطة البداية للتطبيق
 
-Check if port 5001 is available
-Ensure cookies are enabled in browser
-Check browser console for errors
-Test failures:
+🔹 نشر المشروع للإنتاج
 
-Run npx prisma migrate reset to reset test database
-Ensure .env file exists with valid configuration
-📞 Support
-For issues or questions, please open an issue in the GitHub repository.
+ضبط متغيرات البيئة للإنتاج
 
-Built with ❤️ using Node.js, TypeScript, and PostgreSQL
+تشغيل الهجرات: npx prisma migrate deploy
+
+بناء المشروع: npm run build
+
+تشغيل السيرفر: npm start
+
+🔹 ملاحظات أمان مهمة
+
+لا تقم بعمل commit لملف .env
+
+استخدم HTTPS في الإنتاج
+
+SESSION_SECRET قوي وسري
+
+تحقق من CORS و Google OAuth URI للإنتاج
